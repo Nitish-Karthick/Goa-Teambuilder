@@ -125,10 +125,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
 
             {/* Mock Metadata */}
             <div className="mt-5 text-center">
-              <h3 className="font-heading font-bold text-xl uppercase tracking-wide">Nithya Sri</h3>
-              <p className="text-sm text-goa-pink font-semibold">AI/ML Developer</p>
+              <h3 className="font-heading font-bold text-xl uppercase tracking-wide">BUILDER NAME</h3>
+              <p className="text-sm text-goa-pink font-semibold">YOUR ROLE</p>
               <div className="mt-3 inline-block px-3 py-1 bg-goa-green border border-goa-yellow/30 text-goa-yellow rounded-md font-mono text-[10px]">
-                CLASS: MACHINE MIND
+                CLASS: GENERATED CLASS
               </div>
             </div>
 

@@ -568,7 +568,7 @@ export const MainGenerator: React.FC = () => {
                         setValidationErrors(prev => ({ ...prev, role: undefined }));
                       }
                     }}
-                    placeholder="e.g. AI/ML Developer"
+                    placeholder="e.g. Full Stack Developer"
                     className={`bg-goa-green-medium border ${
                       validationErrors.role ? 'border-rose-500 bg-rose-950/20' : 'border-goa-cream/15 focus:border-goa-yellow'
                     } rounded-xl px-4 py-3 text-sm focus:outline-none transition-colors`}
@@ -631,7 +631,7 @@ export const MainGenerator: React.FC = () => {
                     type="text"
                     value={soloBuilding}
                     onChange={(e) => setSoloBuilding(e.target.value)}
-                    placeholder="e.g. AI + Data Products"
+                    placeholder="e.g. Fintech App"
                     className="bg-goa-green-medium border border-goa-cream/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-goa-yellow transition-colors"
                   />
                 </div>
@@ -724,7 +724,7 @@ export const MainGenerator: React.FC = () => {
                     type="text"
                     value={teamProject}
                     onChange={(e) => setTeamProject(e.target.value)}
-                    placeholder="e.g. SupaHacks"
+                    placeholder="e.g. Project Name"
                     className="bg-goa-green-medium border border-goa-cream/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-goa-yellow"
                   />
                 </div>
@@ -800,7 +800,7 @@ export const MainGenerator: React.FC = () => {
                                   type="text"
                                   value={member.name}
                                   onChange={(e) => updateTeamMember(index, { name: e.target.value })}
-                                  placeholder="e.g. Nithya Sri"
+                                  placeholder="e.g. Alex Doe"
                                   className="bg-goa-green-dark border border-goa-cream/15 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-goa-yellow"
                                 />
                               </div>
@@ -812,7 +812,7 @@ export const MainGenerator: React.FC = () => {
                                   type="text"
                                   value={member.role}
                                   onChange={(e) => updateTeamMember(index, { role: e.target.value })}
-                                  placeholder="e.g. AI/ML Developer"
+                                  placeholder="e.g. Designer"
                                   className="bg-goa-green-dark border border-goa-cream/15 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-goa-yellow"
                                 />
                               </div>
