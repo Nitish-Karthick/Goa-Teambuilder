@@ -98,7 +98,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
         </div>
 
         {/* Right Preview Card Mockup */}
-        <div className="relative w-full max-w-sm md:max-w-md mx-auto aspect-[4/5] flex items-center justify-center">
+        <div className="relative w-full max-w-sm md:max-w-md mx-auto aspect-[4/5] flex items-center justify-center mt-10 lg:mt-0">
           {/* Animated Background Ring */}
           <div className="absolute inset-0 bg-gradient-to-tr from-goa-pink/20 to-goa-yellow/20 rounded-3xl blur-2xl animate-pulse" />
           
