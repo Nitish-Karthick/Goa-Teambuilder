@@ -11,36 +11,15 @@ export async function shareBuilderCard({ canvas, name, isTeam = false }: ShareOp
     ? `We just built our HH Goa 2026 Team Frame! 🌴🚀 Ready to build, ship, and repeat in Goa!\n\n#FrameInGoa`
     : `I just built my HH Goa 2026 Builder ID! 🚀 Ready to build, ship, and repeat in Goa!\n\n#FrameInGoa`;
 
-  // 1. Try Native Web Share if available
-  if (navigator.share && navigator.canShare) {
-    try {
-      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
-      if (blob) {
-        const file = new File([blob], `HH-Goa-2026-${name.replace(/\s+/g, '-') || 'Builder'}.png`, {
-          type: 'image/png',
-        });
-
-        if (navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            text: caption,
-          });
-          return { shared: true, method: 'native' };
-        }
-      }
-    } catch (error) {
-      console.warn('Web Share failed, falling back to Twitter intent:', error);
-      // If user cancels sharing, they return here, which is fine
-    }
-  }
-
-  // 2. Fallback: Download image and open Twitter/X intent
+  // Directly use the Twitter Intent approach since the button explicitly says "Share to X".
+  // The generic navigator.share() opens system menus (like Windows Share) which often lack a direct X option.
   try {
     // Download first
     await downloadCanvasAsPng(canvas, name || 'Builder');
 
     // Open X Intent
-    const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}`;
+    const fallbackCaption = caption + `\n\n(Attach your downloaded image to this post!)`;
+    const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(fallbackCaption)}`;
     window.open(xUrl, '_blank', 'noopener,noreferrer');
     
     return { shared: true, method: 'fallback' };

@@ -17,9 +17,9 @@ export const MainGenerator: React.FC = () => {
   const [mode, setMode] = useState<'solo' | 'team'>('solo');
 
   // Solo state
-  const [soloName, setSoloName] = useState('Nithya Sri');
-  const [soloRole, setSoloRole] = useState('AI/ML Developer');
-  const [soloBuilding, setSoloBuilding] = useState('AI + Data Products');
+  const [soloName, setSoloName] = useState('');
+  const [soloRole, setSoloRole] = useState('');
+  const [soloBuilding, setSoloBuilding] = useState('');
   const [soloClass, setSoloClass] = useState<BuilderClass>(BUILDER_CLASSES[0]);
   const [isSoloClassOverridden, setIsSoloClassOverridden] = useState(false);
   const [soloPhoto, setSoloPhoto] = useState<string | undefined>(undefined);
@@ -27,11 +27,11 @@ export const MainGenerator: React.FC = () => {
   const [soloUploadError, setSoloUploadError] = useState<string | null>(null);
 
   // Team state
-  const [teamProject, setTeamProject] = useState('SupaHacks');
+  const [teamProject, setTeamProject] = useState('');
   const [teamMembers, setTeamMembers] = useState<CardData[]>([
     {
-      name: 'Nithya Sri',
-      role: 'AI/ML Developer',
+      name: '',
+      role: '',
       builderClass: BUILDER_CLASSES[0], // MACHINE MIND
     }
   ]);

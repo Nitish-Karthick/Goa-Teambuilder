@@ -69,7 +69,7 @@ export const BUILDER_CLASSES: BuilderClass[] = [
   {
     id: 'bold-builder',
     name: 'BOLD BUILDER',
-    description: 'An all-rounder hacker taking on Goa 2026 to ship awesome projects.',
+    description: 'An all-rounder taking on Goa 2026 to ship awesome projects.',
     color: 'text-goa-yellow border-goa-yellow'
   }
 ];

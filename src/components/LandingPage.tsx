@@ -1,13 +1,42 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Shield, Sparkles, ArrowRight, Upload, Sliders, Cpu, Share2 } from 'lucide-react';
+import gsap from 'gsap';
 
 interface LandingPageProps {
   onStart: () => void;
 }
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from('.stagger-item', {
+          y: 20,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: 'power3.out',
+          delay: 0.1
+        });
+        
+        gsap.from('.hero-card', {
+          scale: 0.95,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          delay: 0.3
+        });
+      });
+    }, containerRef);
+    
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="min-h-screen bg-goa-green text-goa-cream flex flex-col justify-between paper-texture relative overflow-hidden">
+    <div ref={containerRef} className="min-h-screen bg-goa-green text-goa-cream flex flex-col justify-between paper-texture relative overflow-hidden">
       
       {/* Decorative Background Elements */}
       <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-goa-yellow/10 rounded-full blur-[120px] pointer-events-none" />
@@ -36,22 +65,22 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
       <main className="container mx-auto px-6 py-12 md:py-20 flex flex-col lg:flex-row items-center justify-between gap-12 z-10 my-auto">
         {/* Left Content */}
         <div className="max-w-2xl text-center lg:text-left flex flex-col justify-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-goa-yellow/10 text-goa-yellow rounded-full text-xs font-mono mb-6 mx-auto lg:mx-0 w-fit border border-goa-yellow/20">
+          <div className="stagger-item inline-flex items-center gap-2 px-3 py-1.5 bg-goa-yellow/10 text-goa-yellow rounded-full text-xs font-mono mb-6 mx-auto lg:mx-0 w-fit border border-goa-yellow/20">
             <Sparkles size={14} className="animate-pulse" />
             <span>Official #FrameInGoa Generator</span>
           </div>
           
-          <h1 className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl tracking-tight leading-[0.95] mb-6 select-none">
+          <h1 className="stagger-item font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl tracking-tight leading-[0.95] mb-6 select-none">
             YOUR FACE.<br />
             YOUR BUILD.<br />
             <span className="text-goa-yellow">YOUR GOA.</span>
           </h1>
 
-          <p className="text-lg md:text-xl text-goa-cream-dark max-w-lg mb-8 leading-relaxed mx-auto lg:mx-0">
+          <p className="stagger-item text-lg md:text-xl text-goa-cream-dark max-w-lg mb-8 leading-relaxed mx-auto lg:mx-0">
             Turn your photo into your official **HH Goa 2026 Builder ID** or join teammates in a shared **Team Frame**. Instant, browser-side generation.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <div className="stagger-item flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             <button
               onClick={onStart}
               className="w-full sm:w-auto px-8 py-4 bg-goa-pink hover:bg-goa-pink-dark text-goa-cream font-heading font-bold text-lg rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-goa-pink/30 flex items-center justify-center gap-3 border border-goa-pink-dark"
@@ -74,7 +103,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart }) => {
           <div className="absolute inset-0 bg-gradient-to-tr from-goa-pink/20 to-goa-yellow/20 rounded-3xl blur-2xl animate-pulse" />
           
           {/* Mockup Card Container */}
-          <div className="w-full bg-goa-green-dark border-2 border-goa-cream/20 p-6 rounded-2xl shadow-2xl relative rotate-[2deg] hover:rotate-0 transition-transform duration-500 cursor-pointer group">
+          <div className="hero-card w-full bg-goa-green-dark border-2 border-goa-cream/20 p-6 rounded-2xl shadow-2xl relative rotate-[2deg] hover:rotate-0 transition-transform duration-500 cursor-pointer group">
             {/* Stamp Detail */}
             <div className="absolute -top-3 -right-3 w-16 h-16 bg-goa-orange text-goa-cream rounded-full border-2 border-dashed border-goa-cream flex items-center justify-center rotate-12 group-hover:scale-110 transition-transform font-mono text-[9px] font-bold text-center leading-none">
               VERIFIED<br />BUILDER
